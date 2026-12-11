@@ -47,6 +47,18 @@ class CSSMinTest extends TestCase {
 			[ 'url("#default#")', [] ],
 			[ 'url("WikiFont-Glyphs.svg#wikiglyph")', [ '/WikiFont-Glyphs.svg' ] ],
 			[ 'url("#some-anchor")', [] ],
+			[
+				'.foo { background-image: url("data:image/svg+xml;utf8,<svg>"), url("Wiki2.svg"); }',
+				[ '/Wiki2.svg' ]
+			],
+			[
+				".foo { background: url('https://example.org'); } \n .bar { background: url('Wiki2.svg'); }",
+				[ '/Wiki2.svg' ]
+			],
+			[ 'url("//example.org/x"); url("Wiki2.svg");', [ '/Wiki2.svg' ] ],
+			[ 'url("#default#"); url("Wiki2.svg");', [ '/Wiki2.svg' ] ],
+			[ 'url("WikiFont-Glyphs.svg#wikiglyph"); url("Wiki2.svg");', [ '/WikiFont-Glyphs.svg', '/Wiki2.svg' ] ],
+			[ 'url("#some-anchor"); url("Wiki2.svg");', [ '/Wiki2.svg' ] ],
 		];
 	}
 
